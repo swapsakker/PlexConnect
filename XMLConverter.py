@@ -22,6 +22,7 @@ import traceback
 import inspect 
 import string, random
 import copy  # deepcopy()
+import ast
 
 try:
     import xml.etree.cElementTree as etree
@@ -724,9 +725,9 @@ class CCommandHelper():
     def applyMath(self, val, math, frmt):
         # apply math function - eval
         try:
-            x = eval(val)
+            x = ast.literal_eval(val)
             if math!='':
-                x = eval(math)
+                x = ast.literal_eval(math)
             val = ('{0'+frmt+'}').format(x)
         except:
             dprint(__name__, 0, "CCmds_applyMath: Error in math {0}, frmt {1}\n{2}", math, frmt, traceback.format_exc())
@@ -976,7 +977,7 @@ class CCommandCollection(CCommandHelper):
         return key
     
     def ATTRIB_EVAL(self, src, srcXML, param):
-        return str(eval(param))
+        return str(ast.literal_eval(param))
 
     def ATTRIB_VAL_QUOTED(self, src, srcXML, param):
         key, leftover, dfltd = self.getKey(src, srcXML, param)
